@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:LosowanieFG.Views.Controls"
+             x:Class="LosowanieFG.Views.MainPage"
+             Title="System losowania"
+             StyleClass="page">
+    <ContentPage.Resources>
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout StyleClass="container">
+            <Label x:Name="LuckyNumberLabel" StyleId="lucky-label" />
+
+            <Frame StyleClass="card">
+                <HorizontalStackLayout StyleClass="form-layout">
+                    <Picker x:Name="ClassPicker" 
+                            SelectedIndexChanged="ClassPicker_SelectedIndexChanged" StyleId="class-picker"/>
+                    <Entry x:Name="NewClassEntry" Placeholder="Nowa klasa" StyleId="class-entry"/>
+                    <Button Text="Dodaj klasę" Clicked="AddClass_Clicked" StyleId="class-add"/>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Label Text="Uczniowie:" StyleClass="students-header"/>
+            <CollectionView x:Name="StudentsCollectionView" StyleId="student-list">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Spacing="10" StyleClass="student-row">
+                            <Label Text="{Binding Number}" WidthRequest="30" StyleClass="student-number"/>
+                            <VerticalStackLayout>
+                                <Label Text="obecny:" StyleClass="student-present"/>
+                                <CheckBox IsChecked="{Binding IsPresent}" 
+                                           CheckedChanged="CheckBox_CheckedChanged"
+                                           StyleClass="student-checkbox"/>
+                            </VerticalStackLayout>
+                            <Label Text="{Binding Name}" StyleClass="student-name"/>
+                            <Button Text="usun" Clicked="RemoveSpecificStudent_Clicked"
+                                        CommandParameter="{Binding Id}"
+                                        StyleClass="student-remove"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Frame StyleClass="card">
+                <HorizontalStackLayout StyleClass="form-layout">
+                    <Entry x:Name="NewStudentEntry" Placeholder="Imie ucznia" StyleId="student-entry"/>
+                    <Button Text="Dodaj ucznia" Clicked="AddStudent_Clicked" StyleId="student-add"/>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Frame StyleClass="card">
+                <HorizontalStackLayout>
+                    <controls:DrawButton x:Name="DrawButton" 
+                            Text="Losuj osobę" 
+                            Clicked="DrawButton_Clicked"
+                            StyleId="draw-button"/>
+                    <Label x:Name="DrawResultLabel" Text="..." VerticalOptions="Center" StyleClass="result-label"/>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Label Text="Ostatnio odpytywani:" StyleClass="section-header"/>
+            <Label x:Name="RecentDrawsLabel" Text="brak" StyleClass="recent-label"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
